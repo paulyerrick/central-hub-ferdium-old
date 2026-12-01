@@ -446,8 +446,11 @@ const createWindow = () => {
   // and load the index.html of the app.
   mainWindow.loadURL(`file://${__dirname}/index.html`);
 
-  // Open the DevTools.
-  if (isDevMode || process.argv.includes('--devtools')) {
+  // Open the DevTools only when explicitly requested.
+  if (
+    process.argv.includes('--devtools') ||
+    process.env.OPEN_DEVTOOLS === '1'
+  ) {
     mainWindow.webContents.openDevTools();
   }
 

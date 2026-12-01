@@ -20,11 +20,11 @@ const messages = defineMessages({
   },
   login: {
     id: 'services.login',
-    defaultMessage: 'Please login to use Ferdium.',
+    defaultMessage: 'Please login to use Central Hub.',
   },
   serverless: {
     id: 'services.serverless',
-    defaultMessage: 'Use Ferdium without an Account',
+    defaultMessage: 'Use Central Hub without an Account',
   },
   serverInfo: {
     id: 'services.serverInfo',

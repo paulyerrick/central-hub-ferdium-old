@@ -5,7 +5,12 @@ import { isMac } from './environment';
 import { isDevMode } from './environment-remote';
 
 export default function enforceMacOSAppLocation(): void {
-  if (isDevMode || !isMac || api.app.isInApplicationsFolder()) {
+  if (
+    !api.app.isPackaged ||
+    isDevMode ||
+    !isMac ||
+    api.app.isInApplicationsFolder()
+  ) {
     return;
   }
 
@@ -13,8 +18,8 @@ export default function enforceMacOSAppLocation(): void {
     type: 'error',
     message: 'Move to Applications folder?',
     detail:
-      'Ferdium must live in the Applications folder to be able to run correctly.',
-    buttons: ['Move to Applications folder', 'Quit Ferdium'],
+      'Central Hub must live in the Applications folder to be able to run correctly.',
+    buttons: ['Move to Applications folder', 'Quit Central Hub'],
     defaultId: 0,
     cancelId: 1,
   });
@@ -31,7 +36,7 @@ export default function enforceMacOSAppLocation(): void {
         api.dialog.showMessageBoxSync({
           type: 'error',
           message:
-            'Another version of Ferdium is currently running. Quit it, then launch this version of the app again.',
+            'Another version of Central Hub is currently running. Quit it, then launch this version of the app again.',
           buttons: ['OK'],
         });
 
