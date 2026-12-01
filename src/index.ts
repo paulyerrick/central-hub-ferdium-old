@@ -561,9 +561,13 @@ const createWindow = () => {
   if (isMac) {
     // Note: Do not remove the extension. See https://github.com/ferdium/ferdium-app/issues/1755 for explanation
     import('./electron/macOSPermissions.js').then(macOSPermissions => {
-      const { askFormacOSPermissions } = macOSPermissions;
+      const askFormacOSPermissions =
+        macOSPermissions.askFormacOSPermissions ??
+        (macOSPermissions as any).default?.askFormacOSPermissions;
 
-      setTimeout(() => askFormacOSPermissions(mainWindow!), ms('30s'));
+      if (typeof askFormacOSPermissions === 'function') {
+        setTimeout(() => askFormacOSPermissions(mainWindow!), ms('30s'));
+      }
     });
   }
 
@@ -652,15 +656,15 @@ app.on('ready', () => {
         arguments: `${extraArgs}--reset-window`,
         iconPath,
         iconIndex: 0,
-        title: 'Move Ferdium to Current Display',
-        description: 'Restore the position and size of Ferdium',
+        title: 'Move Central Hub to Current Display',
+        description: 'Restore the position and size of Central Hub',
       },
       {
         program: process.execPath,
         arguments: `${extraArgs}--quit`,
         iconPath,
         iconIndex: 0,
-        title: 'Quit Ferdium',
+        title: 'Quit Central Hub',
         description: '',
       },
     ]);
@@ -940,7 +944,7 @@ app.on('before-quit', event => {
     selection = dialog.showMessageBoxSync(mainWindow!, {
       type: 'question',
       message: 'Quit',
-      detail: 'Do you really want to quit Ferdium?',
+      detail: 'Do you really want to quit Central Hub?',
       buttons: ['Yes', 'No'],
     });
   }

@@ -2,9 +2,6 @@ import { dirname } from 'node:path';
 import { type BrowserWindow, dialog, systemPreferences } from 'electron';
 import { mkdirSync, pathExistsSync, writeFileSync } from 'fs-extra';
 import macosVersion from 'macos-version';
-// eslint-disable-next-line @typescript-eslint/prefer-ts-expect-error
-// @ts-ignore
-import { askForScreenCaptureAccess } from 'node-mac-permissions';
 import { userDataPath } from '../environment-remote';
 
 const debug = require('../preload-safe-debug')('Ferdium:macOSPermissions');
@@ -69,7 +66,7 @@ export const askFormacOSPermissions = async (
       type: 'info',
       message: 'Enable Screen Sharing',
       detail:
-        'To enable screen sharing for some services, Ferdium needs the permission to record your screen.',
+        'To enable screen sharing for some services, Central Hub needs the permission to record your screen.',
       buttons: ['Allow screen sharing', 'No', 'Ask me later'],
       defaultId: 0,
       cancelId: 2,
@@ -77,7 +74,14 @@ export const askFormacOSPermissions = async (
 
     if (response === 0) {
       debug('Asking for access');
-      askForScreenCaptureAccess();
+      try {
+        // eslint-disable-next-line @typescript-eslint/prefer-ts-expect-error
+        // @ts-ignore
+        const macPermissions = await import('node-mac-permissions');
+        macPermissions.askForScreenCaptureAccess?.();
+      } catch {
+        debug("Could not load 'node-mac-permissions' module");
+      }
       createStatusFile();
     } else if (response === 1) {
       debug("Don't ask again");

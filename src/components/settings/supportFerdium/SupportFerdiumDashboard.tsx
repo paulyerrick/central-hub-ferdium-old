@@ -4,7 +4,7 @@ import { FERDIUM_TRANSLATION } from '../../../config';
 const messages = defineMessages({
   headline: {
     id: 'settings.supportFerdium.headline',
-    defaultMessage: 'About Ferdium',
+    defaultMessage: 'About Central Hub',
   },
   aboutIntro: {
     id: 'settings.supportFerdium.aboutIntro',
